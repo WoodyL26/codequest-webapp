@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/js/pages/play.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page page--medium">
+    <section class="panel panel--card" data-view="loading">
+      <p class="muted">Loading the card…</p>
+    </section>
+
+    <section class="panel panel--card" data-view="scan" hidden>
+      <h1>Scan a card</h1>
+      <ol class="scan-steps">
+        <li>On your turn, tap <strong>Roll dice</strong> on your scoreboard and move your token that many spaces.</li>
+        <li>Your teacher's screen shows the QR code for the space you land on.</li>
+        <li>Tap <strong>Scan card</strong> and point your camera at that QR code. (Your phone's own camera app works too.)</li>
+      </ol>
+      <button class="btn btn-primary btn-block" type="button" data-scan>Scan card</button>
+      <p class="muted small scan-alt">Camera can't read it? Go back to your game and type the backup code your teacher reads out.</p>
+      <button class="btn btn-secondary btn-block" type="button" data-href="/lobby">Back to my game</button>
+    </section>
+
+    <section class="panel panel--card" data-view="question" hidden>
+      <div class="question-top">
+        <p class="card-tag"><span data-card-title></span><span class="space-badge" data-space-badge></span></p>
+        <p class="turn-timer" data-turn-timer role="timer" hidden></p>
+      </div>
+      <p class="overtime-note" data-overtime role="status" hidden>You are over the time limit. You can still answer, but your teacher may skip your turn.</p>
+      <p class="space-rule" data-space-rule></p>
+      <div class="question-layout">
+      <div class="question-main">
+      <h1 class="question-title" data-question-text></h1>
+      <pre class="code-block" data-code hidden><code></code></pre>
+      </div>
+      <form id="answer-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <fieldset class="options">
+          <legend>Choose one answer</legend>
+          <div data-options></div>
+        </fieldset>
+        <button class="btn btn-primary btn-block" type="submit" disabled>Submit answer</button>
+      </form>
+      </div>
+    </section>
+
+    <section class="panel panel--card" data-view="result" hidden>
+      <div class="result-banner" data-result-banner><h1 data-result-title></h1></div>
+      <p class="result-points" data-result-points></p>
+      <div class="move-callout" role="status"><strong data-move></strong><span data-move-detail></span></div>
+      <div class="explanation">
+        <p class="answer-key" data-answer-key hidden></p>
+        <h2>Why</h2>
+        <p data-explanation></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" data-scoreboard-link href="/lobby">See scoreboard</a>
+      </div>
+    </section>
+
+    <section class="panel panel--card" data-view="message" hidden>
+      <p class="card-tag" data-message-tag hidden></p>
+      <h1 data-message-title></h1>
+      <p data-message-text></p>
+      <div class="actions" data-message-actions></div>
+    </section>
+  </main>
+</body>
+</html>

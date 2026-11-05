@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game history - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/teacher-history.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page stack">
+    <div class="page-header">
+      <div>
+        <h1>Game history</h1>
+        <p class="muted m-0">Every game played in your rooms, newest first, with each student's score in that game.</p>
+      </div>
+      <div>
+        <label class="visually-hidden" for="history-search">Find a board or student</label>
+        <input class="search-input" id="history-search" type="search" placeholder="Find a board or student" autocomplete="off">
+      </div>
+    </div>
+    <div class="form-alert" data-page-error role="alert" hidden></div>
+    <p class="muted small m-0" data-count></p>
+    <div class="history-grid" data-games></div>
+    <p class="empty-state" data-empty hidden>No finished games yet. A game appears here when a player reaches space 30 or you end it.</p>
+  </main>
+</body>
+</html>

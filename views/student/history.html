@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My game history - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/history.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page page--medium stack">
+    <div>
+      <button class="back-link" type="button" data-href="/lobby">Back to lobby</button>
+      <h1>My game history</h1>
+    </div>
+    <div class="form-alert" data-page-error role="alert" hidden></div>
+    <dl class="stat-row" data-stats>
+      <div><dt>Games</dt><dd data-stat="games">-</dd></div>
+      <div><dt>Wins</dt><dd data-stat="wins">-</dd></div>
+      <div><dt>Total points</dt><dd data-stat="totalPoints">-</dd></div>
+      <div><dt>Correct</dt><dd data-stat="accuracy">-</dd></div>
+    </dl>
+    <section class="panel">
+      <h2>Games</h2>
+      <ul class="game-history" data-games></ul>
+      <p class="empty-state" data-empty hidden>No games yet. Join a room with your teacher's code to play your first one.</p>
+    </section>
+  </main>
+</body>
+</html>

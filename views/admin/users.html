@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User accounts - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page stack">
+    <div class="page-header">
+      <h1>User accounts</h1>
+      <button class="btn btn-primary" type="button" data-create>Create user</button>
+    </div>
+    <div class="form-alert form-alert--success" data-flash role="status" hidden></div>
+
+    <section class="panel">
+      <div class="section-header">
+        <div class="chip-row" role="group" aria-label="Show">
+          <button class="chip" type="button" data-role="" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-role="student" aria-pressed="false">Students</button>
+          <button class="chip" type="button" data-role="teacher" aria-pressed="false">Teachers</button>
+          <button class="chip" type="button" data-role="admin" aria-pressed="false">Admin</button>
+        </div>
+        <label class="visually-hidden" for="user-search">Find an account</label>
+        <input class="search-input" id="user-search" type="search" placeholder="Find by name or email" autocomplete="off">
+      </div>
+      <div class="table-scroll">
+        <table class="score-table user-table">
+          <caption class="visually-hidden">User accounts</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col" class="hide-sm">Email</th><th scope="col">Role</th><th scope="col">Status</th></tr></thead>
+          <tbody data-users></tbody>
+        </table>
+      </div>
+      <p class="muted small mt-8">Select a name to edit the account.</p>
+    </section>
+  </main>
+
+  <dialog class="dialog-wide" data-create-dialog aria-labelledby="create-title">
+    <div data-create-step="form">
+      <h2 id="create-title">Create user</h2>
+      <p class="muted small">They choose their own password with a one-time link. You never see or set it.</p>
+      <form id="create-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="off" aria-describedby="name-error" required maxlength="100">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="off" aria-describedby="email-error email-hint" required maxlength="255" inputmode="email">
+          <p class="field-hint" id="email-hint">They log in with this email, so use their real address.</p>
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Role</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="role" value="student" checked> Student</label>
+            <label class="choice"><input type="radio" name="role" value="teacher"> Teacher</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>How they get the link</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="delivery" value="email" checked> Email the link</label>
+            <label class="choice"><input type="radio" name="delivery" value="copy"> Show the link to copy</label>
+          </div>
+          <p class="field-hint">Anyone with the link can set the password, so give a copied link only to this person.</p>
+        </fieldset>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+          <button class="btn btn-primary" type="submit" data-create-submit>Create and send invite</button>
+        </div>
+      </form>
+    </div>
+    <div data-create-step="result" hidden>
+      <h2 data-result-title>Invitation sent</h2>
+      <div data-link-result></div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-close>Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog-wide" data-edit-dialog aria-labelledby="edit-title">
+    <div class="page-header">
+      <h2 id="edit-title" class="m-0">Edit account</h2>
+      <span class="pill" data-edit-status></span>
+    </div>
+    <form id="edit-form" novalidate>
+      <div class="form-alert" role="alert" hidden></div>
+      <p class="muted" data-edit-role></p>
+      <div class="edit-grid">
+        <div class="field">
+          <label for="editName">Name</label>
+          <input id="editName" name="name" type="text" autocomplete="off" aria-describedby="editName-error" required maxlength="100">
+          <p class="field-error" id="editName-error"></p>
+        </div>
+        <div class="field">
+          <label for="editEmail">Email</label>
+          <input id="editEmail" name="email" type="email" autocomplete="off" aria-describedby="editEmail-error" required maxlength="255" inputmode="email">
+          <p class="field-error" id="editEmail-error"></p>
+        </div>
+      </div>
+      <div data-link-result></div>
+      <div class="notice small" data-edit-note hidden></div>
+      <div class="actions edit-actions">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <button class="btn btn-secondary" type="button" data-send-link>Send reset link</button>
+        <button class="btn btn-secondary" type="button" data-copy-link hidden>Copy a new link</button>
+        <button class="btn btn-danger" type="button" data-toggle-status>Deactivate</button>
+        <button class="btn btn-quiet" type="button" data-delete>Delete</button>
+      </div>
+      <div class="confirm-box" data-confirm-box hidden>
+        <p data-confirm-text></p>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" data-confirm-no>Cancel</button>
+          <button class="btn btn-danger" type="button" data-confirm-yes>Yes</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-quiet" type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

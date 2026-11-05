@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game room - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/js/pages/room.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page stack">
+    <div>
+      <button class="back-link" type="button" data-href="/teacher">Back to dashboard</button>
+      <div class="page-header">
+        <h1 data-room-label>Game room</h1>
+        <div class="page-header-meta">
+          <span data-room-set></span>
+          <span class="pill" data-status hidden></span>
+          <span class="pill" data-connection hidden></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-alert" data-page-error role="alert" hidden></div>
+    <div class="notice" data-warning hidden></div>
+
+    <section class="panel panel--card lobby-screen" data-waiting-panel hidden>
+      <div class="lobby-join">
+        <h2 class="lobby-title">Join this game</h2>
+        <p class="m-0">On your phone, open <strong data-join-host>CodeQuest</strong>, log in, and enter this code:</p>
+        <span class="room-code lobby-code" data-room-code></span>
+        <p class="muted m-0" data-player-count></p>
+      </div>
+      <div class="lobby-seats">
+        <h2 class="small-heading">Players</h2>
+        <ol class="seat-list" data-seats></ol>
+        <div class="actions" data-waiting-actions></div>
+      </div>
+    </section>
+
+    <section class="panel panel--card gameover" data-gameover hidden>
+      <h2>Game over</h2>
+      <p class="winner-line" data-winner></p>
+      <p class="muted" data-end-reason></p>
+    </section>
+
+    <section class="panel" data-review-section aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Students' answers</h2>
+      <p class="muted small">Choose a student to see each question they answered, their choice, the right answer and the explanation.</p>
+      <div data-review-body><p class="muted small m-0">Loading answers…</p></div>
+    </section>
+
+    <section class="panel live-panel" data-live aria-labelledby="live-turn" hidden>
+      <div class="live-head">
+        <h2 class="live-turn" id="live-turn" data-live-turn>Now playing</h2>
+        <div class="live-head-actions">
+          <p class="turn-timer" data-live-timer role="timer" hidden></p>
+          <button class="btn btn-secondary" type="button" data-show-qr hidden>Show QR code</button>
+          <button class="btn btn-quiet" type="button" data-skip hidden>Skip turn</button>
+        </div>
+      </div>
+      <div class="live-grid">
+        <div>
+          <h3 class="small-heading">Current card</h3>
+          <p class="muted m-0" data-live-empty>No card scanned yet. When a player scans a card, the question appears here.</p>
+          <div class="live-card" data-live-card hidden>
+            <p class="card-tag"><span data-live-card-title></span><span class="space-badge" data-live-badge></span></p>
+            <p class="live-status" data-live-status></p>
+            <p class="live-question" data-live-question></p>
+            <pre class="code-block" data-live-code hidden><code></code></pre>
+            <ol class="live-options" data-live-options></ol>
+          </div>
+        </div>
+        <div>
+          <h3 class="small-heading">What's happening</h3>
+          <ol class="activity" data-activity aria-live="polite"></ol>
+          <p class="muted small m-0" data-activity-empty>Scans, answers and moves appear here as they happen.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="room-layout">
+      <section class="panel panel--card">
+        <h2 class="visually-hidden">Board</h2>
+        <div class="track-start" data-start>Start</div>
+        <div class="track" data-board aria-hidden="true"></div>
+        <p class="legend" aria-hidden="true"><span><span class="legend-key legend-key--boost"></span>Boost</span><span><span class="legend-key legend-key--bug"></span>Bug</span><span>30 = Finish</span></p>
+      </section>
+      <section class="panel">
+        <h2>Scores</h2>
+        <table class="score-table">
+          <caption class="visually-hidden">Players, board positions and points</caption>
+          <thead><tr><th scope="col">Place</th><th scope="col">Player</th><th scope="col" class="num">Space</th><th scope="col" class="num">Points</th></tr></thead>
+          <tbody data-scores></tbody>
+        </table>
+        <div class="last-move" data-last-move hidden></div>
+        <p class="event-line" data-event aria-live="polite"></p>
+        <div class="actions" data-actions></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="qr-popup" data-qr-dialog aria-labelledby="qr-title">
+    <p class="qr-popup-who" data-qr-who></p>
+    <h2 class="qr-popup-title" id="qr-title" data-qr-title>Scan the card</h2>
+    <p class="qr-popup-move" data-qr-move></p>
+    <img class="qr-popup-code" data-qr-img alt="">
+    <p class="qr-popup-space"><span class="space-badge" data-qr-badge></span></p>
+    <p class="qr-popup-backup">Camera not working? Read out the backup code: <span class="room-code" data-qr-code></span></p>
+    <p class="notice small" data-qr-warning hidden></p>
+    <button class="btn btn-secondary btn-block" type="button" data-qr-close>Hide</button>
+  </dialog>
+
+  <dialog data-end-dialog aria-labelledby="end-title">
+    <h2 id="end-title" data-end-title>End this game?</h2>
+    <p data-end-text></p>
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" data-cancel>Keep playing</button>
+      <button class="btn btn-danger" type="button" data-confirm>End game</button>
+    </div>
+  </dialog>
+</body>
+</html>

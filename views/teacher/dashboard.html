@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher dashboard - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page stack">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <span class="pill" data-connection hidden></span>
+    </div>
+
+    <div class="dashboard-layout">
+    <section class="panel">
+      <h2>New game room</h2>
+      <p class="muted">Create one room for each board. Students join with its code. Choose a different question set next time, so students get new questions. The time per turn is soft: a player who runs over can still answer, and you decide whether to skip their turn.</p>
+      <form id="create-form" class="inline-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label class="visually-hidden" for="label">Board label</label>
+          <input id="label" name="label" type="text" maxlength="30" placeholder="Board 1" aria-describedby="label-error" required>
+          <p class="field-error" id="label-error"></p>
+        </div>
+        <div class="field field--set">
+          <label class="visually-hidden" for="setId">Question set</label>
+          <select id="setId" name="setId" aria-describedby="setId-hint setId-error"></select>
+          <p class="field-hint set-hint" id="setId-hint"><span>Level <span data-set-level></span></span> <a href="/teacher/questions">Make or edit sets</a></p>
+          <p class="field-error" id="setId-error"></p>
+        </div>
+        <div class="field field--turn-time">
+          <label class="visually-hidden" for="turnSeconds">Time per turn</label>
+          <select id="turnSeconds" name="turnSeconds" aria-describedby="turnSeconds-error turnSeconds-hint">
+            <option value="60">1 min per turn</option>
+            <option value="120" selected>2 min per turn</option>
+            <option value="180">3 min per turn</option>
+            <option value="300">5 min per turn</option>
+            <option value="none">No time limit</option>
+          </select>
+          <p class="field-error" id="turnSeconds-error"></p>
+        </div>
+        <button class="btn btn-primary" type="submit">Create game room</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <h2>Game rooms</h2>
+        <button class="btn btn-secondary" type="button" data-start-all disabled>Start all ready</button>
+      </div>
+      <div class="form-alert form-alert--info" data-start-result role="status" hidden></div>
+      <ul class="room-list" data-rooms></ul>
+      <p class="empty-state" data-empty hidden>No open rooms. Create one for each board on the table.</p>
+      <p class="muted small m-0">Finished games and every student's score are in <a href="/teacher/history">Game history</a>.</p>
+    </section>
+    </div>
+  </main>
+
+  <dialog data-close-dialog aria-labelledby="close-title">
+    <h2 id="close-title">Close this room?</h2>
+    <p data-close-text></p>
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" data-cancel>Keep room</button>
+      <button class="btn btn-danger" type="button" data-confirm>Close room</button>
+    </div>
+  </dialog>
+</body>
+</html>

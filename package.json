@@ -1,0 +1,36 @@
+{
+  "name": "codequest-webapp",
+  "version": "1.0.0",
+  "description": "CodeQuest: Control Flow Race - phygital Python control-flow game",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js --production",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "db:export": "node scripts/export-db.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.8",
+    "express": "^5.3.0",
+    "express-mysql-session": "^3.0.3",
+    "express-rate-limit": "^8.7.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "jsqr": "1.4.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.1.1",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "express-mysql-session": {
+      "mysql2": "$mysql2"
+    }
+  }
+}

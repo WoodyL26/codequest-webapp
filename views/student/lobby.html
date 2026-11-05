@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lobby - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/js/pages/lobby.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page page--medium">
+    <div class="lobby-layout">
+    <div>
+    <section class="panel panel--card" data-view="loading">
+      <p class="muted">Loading…</p>
+    </section>
+
+    <section class="panel panel--card" data-view="join" hidden>
+      <h1>Join a game</h1>
+      <p class="muted">Your teacher shows a 6-character join code for your board.</p>
+      <form id="join-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label for="code">Join code</label>
+          <input class="code-input" id="code" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-error" required>
+          <p class="field-error" id="code-error"></p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Join game</button>
+      </form>
+      <p class="auth-switch"><a href="/history">My game history</a></p>
+    </section>
+
+    <section class="panel panel--card" data-view="waiting" hidden>
+      <div class="page-header">
+        <h1 data-room-label></h1>
+        <span class="pill" data-connection hidden></span>
+      </div>
+      <p>Join code <span class="room-code" data-room-code></span>. <span data-player-count></span></p>
+      <p class="room-set-line">Questions: <span data-room-set></span></p>
+      <ul class="player-list" data-players></ul>
+      <div class="notice" role="status">
+        <p>Waiting for your teacher to start the game. Put your token on Start.</p>
+      </div>
+      <p class="event-line" data-event aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" data-leave>Leave room</button>
+      </div>
+    </section>
+    </div>
+
+    <aside class="panel how-to" aria-labelledby="how-title">
+      <h2 id="how-title">How to play</h2>
+      <ol class="how-steps">
+        <li><strong>Join</strong> with the code on your teacher's screen and put your token on Start.</li>
+        <li><strong>Roll</strong> the dice on your phone when it says <em>Your turn!</em>, and move your token.</li>
+        <li><strong>Scan</strong> the QR code that pops up on your teacher's screen.</li>
+        <li><strong>Answer</strong> the Python question. Right answers earn points and move you forward; a wrong answer scores 0 and you stay where you are.</li>
+      </ol>
+      <p class="muted small m-0">Green spaces are Boost (+15 points, forward 3). Red spaces are Bug (a wrong answer sends you back 4). The game ends when a token reaches 30; the highest score wins.</p>
+    </aside>
+    </div>
+  </main>
+</body>
+</html>

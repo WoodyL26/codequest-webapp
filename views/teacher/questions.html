@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/questions.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page stack">
+    <div class="page-header">
+      <div>
+        <h1>Questions</h1>
+        <p class="muted m-0" data-summary></p>
+      </div>
+      <button class="btn btn-primary" type="button" data-add-next>Add question</button>
+    </div>
+
+    <div class="form-alert form-alert--success" data-flash role="status" hidden></div>
+
+    <section class="panel set-bar" aria-label="Question set">
+      <div class="set-bar-main">
+        <div class="field set-picker">
+          <label for="set-select">Question set</label>
+          <select id="set-select" data-set-select></select>
+        </div>
+        <div class="set-meta" data-set-meta></div>
+        <div class="set-actions">
+          <button class="btn btn-secondary" type="button" data-new-set>New set</button>
+          <button class="btn btn-secondary" type="button" data-copy-set>Copy this set</button>
+          <button class="btn btn-quiet" type="button" data-edit-set>Rename or change level</button>
+          <button class="btn btn-danger" type="button" data-delete-set>Delete set</button>
+        </div>
+      </div>
+      <p class="notice small m-0" data-set-note hidden></p>
+    </section>
+
+    <div class="questions-layout">
+      <section class="panel" aria-labelledby="cards-title">
+        <h2 id="cards-title">Cards 1 to 30</h2>
+        <p class="muted small" data-cards-hint>One question per board space (card 7 is the question for space 7). Pick a card to edit it, or an empty card to add one.</p>
+        <div class="chip-row card-filters" role="group" aria-label="Show cards">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="boost" aria-pressed="false">Boost</button>
+          <button class="chip" type="button" data-filter="bug" aria-pressed="false">Bug</button>
+          <button class="chip" type="button" data-filter="hard" aria-pressed="false">Under 50% right</button>
+          <button class="chip" type="button" data-filter="empty" aria-pressed="false">No question</button>
+        </div>
+        <ol class="card-list" data-cards></ol>
+      </section>
+
+      <section class="panel editor" data-editor aria-labelledby="editor-title">
+        <h2 id="editor-title" data-editor-title>Choose a card</h2>
+        <p class="muted" data-editor-empty>Pick a card on the left to edit its question, or press Add question.</p>
+
+        <form id="question-form" novalidate hidden>
+          <div class="form-alert" role="alert" hidden></div>
+          <div class="notice small" data-version-note hidden></div>
+          <fieldset class="form-fields" data-form-fields>
+
+          <div class="field field--short">
+            <label for="cardNo">Card number</label>
+            <input id="cardNo" name="cardNo" type="number" inputmode="numeric" min="1" max="30" aria-describedby="cardNo-error cardNo-hint" required>
+            <p class="field-hint" id="cardNo-hint" data-space-hint></p>
+            <p class="field-error" id="cardNo-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="text">Question</label>
+            <textarea id="text" name="text" rows="2" maxlength="500" placeholder="What does this code print?" aria-describedby="text-error" required></textarea>
+            <p class="field-error" id="text-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="code">Python code <span class="muted">(optional)</span></label>
+            <textarea class="code-area" id="code" name="code" rows="6" maxlength="2000" spellcheck="false" autocapitalize="off" aria-describedby="code-hint code-error"></textarea>
+            <p class="field-hint" id="code-hint">Tab adds 4 spaces. Press Esc, then Tab, to move to the next box.</p>
+            <p class="field-error" id="code-error"></p>
+          </div>
+
+          <fieldset class="field options-edit">
+            <legend>Answer options</legend>
+            <div class="field option-field">
+              <label for="optionA"><span class="option-letter" aria-hidden="true">A</span><span class="visually-hidden">Option A</span></label>
+              <input id="optionA" name="optionA" type="text" maxlength="200" aria-describedby="optionA-error" required>
+              <p class="field-error" id="optionA-error"></p>
+            </div>
+            <div class="field option-field">
+              <label for="optionB"><span class="option-letter" aria-hidden="true">B</span><span class="visually-hidden">Option B</span></label>
+              <input id="optionB" name="optionB" type="text" maxlength="200" aria-describedby="optionB-error" required>
+              <p class="field-error" id="optionB-error"></p>
+            </div>
+            <div class="field option-field">
+              <label for="optionC"><span class="option-letter" aria-hidden="true">C</span><span class="visually-hidden">Option C</span></label>
+              <input id="optionC" name="optionC" type="text" maxlength="200" aria-describedby="optionC-error" required>
+              <p class="field-error" id="optionC-error"></p>
+            </div>
+            <div class="field option-field">
+              <label for="optionD"><span class="option-letter" aria-hidden="true">D</span><span class="visually-hidden">Option D</span></label>
+              <input id="optionD" name="optionD" type="text" maxlength="200" aria-describedby="optionD-error" required>
+              <p class="field-error" id="optionD-error"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Correct answer</legend>
+            <div class="choice-row" aria-describedby="correct-error">
+              <label class="choice"><input type="radio" name="correct" value="A"> A</label>
+              <label class="choice"><input type="radio" name="correct" value="B"> B</label>
+              <label class="choice"><input type="radio" name="correct" value="C"> C</label>
+              <label class="choice"><input type="radio" name="correct" value="D"> D</label>
+            </div>
+            <p class="field-error" id="correct-error"></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="explanation">Explanation</label>
+            <textarea id="explanation" name="explanation" rows="3" maxlength="500" aria-describedby="explanation-hint explanation-error" required></textarea>
+            <p class="field-hint" id="explanation-hint">Students see this after they answer, right or wrong.</p>
+            <p class="field-error" id="explanation-error"></p>
+          </div>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-save>Save question</button>
+            <button class="btn btn-secondary" type="button" data-cancel-edit>Cancel</button>
+            <button class="btn btn-danger" type="button" data-delete hidden>Delete</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <details class="panel archived" data-archived hidden>
+      <summary><h2 data-archived-title>Archived questions</h2></summary>
+      <p class="muted small">Older versions kept because students answered them. Their scores still use these.</p>
+      <ul class="archived-list" data-archived-list></ul>
+    </details>
+  </main>
+
+  <dialog data-set-dialog aria-labelledby="set-dialog-title">
+    <form id="set-form" novalidate>
+      <h2 id="set-dialog-title" data-set-dialog-title>New question set</h2>
+      <p class="muted small" data-set-dialog-text></p>
+      <div class="form-alert" role="alert" hidden></div>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" maxlength="40" placeholder="Loops practice" autocomplete="off" aria-describedby="name-error" required>
+        <p class="field-error" id="name-error"></p>
+      </div>
+      <fieldset class="field">
+        <legend>Level</legend>
+        <div class="choice-row" aria-describedby="level-error">
+          <label class="choice choice--easy"><input type="radio" name="level" value="easy"> Easy <span class="level-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span></label>
+          <label class="choice choice--medium"><input type="radio" name="level" value="medium"> Medium <span class="level-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></label>
+          <label class="choice choice--hard"><input type="radio" name="level" value="hard"> Hard <span class="level-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></label>
+        </div>
+        <p class="field-hint">A label for you and your students. It doesn't change points or moves.</p>
+        <p class="field-error" id="level-error"></p>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" data-cancel>Cancel</button>
+        <button class="btn btn-primary" type="submit" data-save-set>Create set</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog data-delete-dialog aria-labelledby="delete-title">
+    <h2 id="delete-title" data-delete-title>Delete this question?</h2>
+    <p data-delete-text></p>
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" data-cancel>Keep it</button>
+      <button class="btn btn-danger" type="button" data-confirm>Delete</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoreboard - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script type="module" src="/js/pages/scoreboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page stack">
+    <div class="page-header">
+      <h1 data-room-label>Scoreboard</h1>
+      <div class="page-header-meta">
+        <span data-room-set></span>
+        <span class="pill" data-status hidden></span>
+        <span class="pill" data-connection hidden></span>
+      </div>
+    </div>
+
+    <div class="form-alert" data-page-error role="alert" hidden></div>
+
+    <div class="play-layout">
+    <div class="play-side">
+    <div class="form-alert form-alert--info" data-skip-notice role="status" hidden></div>
+
+    <section class="panel panel--card turn-panel" data-turn hidden>
+      <div class="turn-head">
+        <div>
+          <h2 data-turn-title>Waiting</h2>
+          <p class="m-0" data-turn-text aria-live="polite"></p>
+          <p class="turn-timer" data-turn-timer role="timer" hidden></p>
+        </div>
+        <div class="dice" data-dice aria-hidden="true" hidden></div>
+      </div>
+      <p class="overtime-note" data-overtime role="status" hidden>You are over the time limit. You can still finish your turn, but your teacher may skip it.</p>
+      <div class="form-alert" data-turn-error role="alert" hidden></div>
+      <button class="btn btn-primary btn-block btn-roll" type="button" data-roll hidden>Roll dice</button>
+      <div class="turn-actions" data-turn-actions hidden>
+        <button class="btn btn-primary btn-block" type="button" data-scan>Scan card</button>
+        <p class="muted small scan-alt">Camera not working? Ask your teacher to read out the backup code under the QR code:</p>
+        <form class="card-form" data-code-form novalidate>
+          <div class="field">
+            <label class="visually-hidden" for="turnCode">Backup code</label>
+            <input class="code-input" id="turnCode" name="code" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code" aria-describedby="turnCode-error" required>
+            <p class="field-error" id="turnCode-error"></p>
+          </div>
+          <button class="btn btn-secondary" type="submit">Open card</button>
+        </form>
+      </div>
+      <div class="turn-order" data-turn-order></div>
+    </section>
+
+    <section class="panel panel--card gameover" data-gameover hidden>
+      <h2>Game over</h2>
+      <p class="winner-line" data-winner></p>
+      <p data-your-result></p>
+      <div data-past hidden>
+        <h3 class="small-heading">Past games</h3>
+        <ul class="game-history game-history--compact" data-past-list></ul>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-href="/lobby">Back to lobby</button>
+        <a class="btn btn-secondary" href="/history">All my games</a>
+      </div>
+    </section>
+
+    <section class="panel you-panel" data-you-panel aria-labelledby="you-title" hidden>
+      <h2 class="small-heading" id="you-title">Your game</h2>
+      <dl class="you-stats">
+        <div><dt>Place</dt><dd data-you="place">-</dd></div>
+        <div><dt>Points</dt><dd data-you="points">-</dd></div>
+        <div><dt>Space</dt><dd data-you="space">-</dd></div>
+      </dl>
+      <p class="m-0 you-next" data-you-next></p>
+    </section>
+    </div>
+
+    <section class="panel panel--card" data-scoreboard>
+      <h2 class="visually-hidden">Board and scores</h2>
+        <div class="track-start" data-start>Start</div>
+        <div class="track" data-board aria-hidden="true"></div>
+        <p class="legend" aria-hidden="true"><span><span class="legend-key legend-key--boost"></span>Boost</span><span><span class="legend-key legend-key--bug"></span>Bug</span><span>30 = Finish</span></p>
+      <div class="mt-20">
+        <table class="score-table">
+          <caption class="visually-hidden">Players, board positions and points</caption>
+          <thead><tr><th scope="col">Place</th><th scope="col">Player</th><th scope="col" class="num">Space</th><th scope="col" class="num">Points</th></tr></thead>
+          <tbody data-scores></tbody>
+        </table>
+        <div class="last-move" data-last-move hidden></div>
+      </div>
+      <p class="event-line" data-event aria-live="polite"></p>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account - CodeQuest</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/pages/account.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CodeQuest</a>
+    <div class="topbar-user">
+      <span class="topbar-name" data-user-name></span>
+      <button class="menu-button" type="button" data-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="side-menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    </div>
+  </header>
+  <main class="page page--medium stack">
+    <div>
+      <button class="back-link" type="button" data-href="/" data-back>Back</button>
+      <h1>My account</h1>
+      <p class="muted m-0" data-role></p>
+    </div>
+
+    <div class="account-grid">
+    <section class="panel">
+      <h2>Your details</h2>
+      <form id="profile-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="name-error" required>
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="255" aria-describedby="email-error email-hint" required>
+          <p class="field-hint" id="email-hint">You log in with this email.</p>
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div class="field" data-email-password hidden>
+          <label for="passwordCheck">Current password</label>
+          <input id="passwordCheck" name="passwordCheck" type="password" autocomplete="current-password" aria-describedby="passwordCheck-hint passwordCheck-error" maxlength="72">
+          <p class="field-hint" id="passwordCheck-hint">Needed to change the email you log in with.</p>
+          <p class="field-error" id="passwordCheck-error"></p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Save details</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Change password</h2>
+      <form id="password-form" novalidate>
+        <div class="form-alert" role="alert" hidden></div>
+        <input type="email" name="username" autocomplete="username" hidden data-username>
+        <div class="field">
+          <label for="currentPassword">Current password</label>
+          <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" aria-describedby="currentPassword-error" required maxlength="72">
+          <p class="field-error" id="currentPassword-error"></p>
+        </div>
+        <div class="field">
+          <label for="password">New password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error password-hint" required maxlength="72">
+          <p class="field-hint" id="password-hint">At least 8 characters, with a letter and a number. No common passwords or your own name.</p>
+          <p class="field-error" id="password-error"></p>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm new password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" aria-describedby="confirmPassword-error" required maxlength="72">
+          <p class="field-error" id="confirmPassword-error"></p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Change password</button>
+      </form>
+    </section>
+    </div>
+  </main>
+</body>
+</html>
