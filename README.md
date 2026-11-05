@@ -9,6 +9,8 @@ question here.
 
 Node.js + Express, MySQL 8, plain HTML/CSS/JavaScript, Socket.io.
 
+GitHub: https://github.com/WoodyL26/codequest-webapp
+
 ## Run it on your Mac
 
 You need Node.js 20 or newer and MySQL 8 running (the same server you

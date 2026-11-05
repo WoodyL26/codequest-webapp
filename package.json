@@ -2,6 +2,11 @@
   "name": "codequest-webapp",
   "version": "1.0.0",
   "description": "CodeQuest: Control Flow Race - phygital Python control-flow game",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WoodyL26/codequest-webapp.git"
+  },
+  "homepage": "https://github.com/WoodyL26/codequest-webapp#readme",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js --production",
